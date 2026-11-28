@@ -37,7 +37,7 @@ const flushPromises = () =>
   act(() => new Promise<void>((r) => setTimeout(r, 0)))
 
 const renderReminders = async (): Promise<void> => {
-  render(<Reminders />)
+  await render(<Reminders />)
   await flushPromises()
 }
 
@@ -101,7 +101,7 @@ describe('Reminders', () => {
     const [periodSwitch] = screen.getAllByRole('switch')
 
     // Act
-    fireEvent(periodSwitch, 'valueChange', true)
+    await fireEvent(periodSwitch, 'valueChange', true)
     await flushPromises()
 
     // Assert

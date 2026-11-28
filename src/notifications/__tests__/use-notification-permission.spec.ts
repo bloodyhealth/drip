@@ -28,12 +28,27 @@ describe('useNotificationPermission', () => {
   })
 
   it('is unknown until the permission was checked', async () => {
+    // Arrange
+    let resolveSettings: (settings: NotificationSettings) => void = () => {}
+    mockedNotifee.getNotificationSettings.mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveSettings = resolve
+      })
+    )
+
     // Act
-    const { result } = renderHook(() => useNotificationPermission())
+    const { result } = await renderHook(() => useNotificationPermission())
 
     // Assert
     expect(result.current.isGranted).toBeUndefined()
+
+    // Act
+    resolveSettings({
+      authorizationStatus: AuthorizationStatus.AUTHORIZED,
+    } as NotificationSettings)
     await flushPromises()
+
+    // Assert
     expect(result.current.isGranted).toBe(true)
   })
 
@@ -42,7 +57,7 @@ describe('useNotificationPermission', () => {
     withAuthorization(AuthorizationStatus.DENIED)
 
     // Act
-    const { result } = renderHook(() => useNotificationPermission())
+    const { result } = await renderHook(() => useNotificationPermission())
     await flushPromises()
 
     // Assert
@@ -57,7 +72,7 @@ describe('useNotificationPermission', () => {
       return { remove: jest.fn() }
     })
     withAuthorization(AuthorizationStatus.DENIED)
-    const { result } = renderHook(() => useNotificationPermission())
+    const { result } = await renderHook(() => useNotificationPermission())
     await flushPromises()
 
     // Act
@@ -73,11 +88,11 @@ describe('useNotificationPermission', () => {
     // Arrange
     const remove = jest.fn()
     jest.spyOn(AppState, 'addEventListener').mockReturnValue({ remove })
-    const { unmount } = renderHook(() => useNotificationPermission())
+    const { unmount } = await renderHook(() => useNotificationPermission())
     await flushPromises()
 
     // Act
-    unmount()
+    await unmount()
 
     // Assert
     expect(remove).toHaveBeenCalledTimes(1)
@@ -89,7 +104,7 @@ describe('useNotificationPermission', () => {
     mockedNotifee.requestPermission.mockResolvedValueOnce({
       authorizationStatus: AuthorizationStatus.DENIED,
     } as NotificationSettings)
-    const { result } = renderHook(() => useNotificationPermission())
+    const { result } = await renderHook(() => useNotificationPermission())
     await flushPromises()
 
     // Act

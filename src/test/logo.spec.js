@@ -4,7 +4,7 @@ import Logo from '../components/header/logo'
 
 describe('Logo', () => {
   test('It works', async () => {
-    render(<Logo />)
+    await render(<Logo />)
     screen.getByText('drip.')
   })
 })

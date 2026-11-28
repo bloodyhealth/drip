@@ -11,18 +11,18 @@ jest.mock('../local-storage', () => ({
 describe('AcceptLicense', () => {
   test('should accept license when clicking ok button', async () => {
     const mockedSetLicense = jest.fn()
-    render(<AcceptLicense setLicense={mockedSetLicense} />)
+    await render(<AcceptLicense setLicense={mockedSetLicense} />)
 
     const okButton = screen.getByText('OK')
 
-    fireEvent(okButton, 'click')
+    await fireEvent(okButton, 'click')
 
     await expect(saveLicenseFlag).toHaveBeenCalled()
     expect(mockedSetLicense).toHaveBeenCalled()
   })
 
   test('should render cancel button', async () => {
-    render(<AcceptLicense setLicense={jest.fn()} />)
+    await render(<AcceptLicense setLicense={jest.fn()} />)
 
     screen.getByText('Cancel')
   })

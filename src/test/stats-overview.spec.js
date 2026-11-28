@@ -15,12 +15,12 @@ describe('StatsOverview', () => {
     await i18n.changeLanguage('en-US')
   })
 
-  test('renders value and label of each row', () => {
+  test('renders value and label of each row', async () => {
     // Arrange
     const data = [createRow({ value: 25, label: 'Shortest' })]
 
     // Act
-    render(<StatsOverview data={data} />)
+    await render(<StatsOverview data={data} />)
 
     // Assert
     screen.getByText('25')
@@ -40,18 +40,18 @@ describe('StatsOverview', () => {
     ]
 
     // Act
-    render(<StatsOverview data={data} />)
+    await render(<StatsOverview data={data} />)
 
     // Assert
     expect(screen.getAllByText('*')).toHaveLength(1)
   })
 
-  test('does not render asterisk for rows without hasAsterisk', () => {
+  test('does not render asterisk for rows without hasAsterisk', async () => {
     // Arrange
     const data = [createRow(), createRow({ value: 3, label: 'Cycles' })]
 
     // Act
-    render(<StatsOverview data={data} />)
+    await render(<StatsOverview data={data} />)
 
     // Assert
     expect(screen.queryByText('*')).toBeNull()

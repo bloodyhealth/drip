@@ -52,7 +52,7 @@ describe('useNotifications', () => {
 
   it('reschedules reminders when notifications are allowed', async () => {
     // Act
-    renderHook(() => useNotifications(createActions()))
+    await renderHook(() => useNotifications(createActions()))
     await flushPromises()
 
     // Assert
@@ -65,7 +65,7 @@ describe('useNotifications', () => {
     withAuthorization(AuthorizationStatus.DENIED)
 
     // Act
-    renderHook(() => useNotifications(createActions()))
+    await renderHook(() => useNotifications(createActions()))
     await flushPromises()
 
     // Assert
@@ -74,7 +74,7 @@ describe('useNotifications', () => {
 
   it('sets up reminders on mount', async () => {
     // Act
-    renderHook(() => useNotifications(createActions()))
+    await renderHook(() => useNotifications(createActions()))
     await flushPromises()
 
     // Assert
@@ -83,11 +83,13 @@ describe('useNotifications', () => {
 
   it('stops listening for reminder changes when unmounted', async () => {
     // Arrange
-    const { unmount } = renderHook(() => useNotifications(createActions()))
+    const { unmount } = await renderHook(() =>
+      useNotifications(createActions())
+    )
     await flushPromises()
 
     // Act
-    unmount()
+    await unmount()
 
     // Assert
     const [bleedingDays] = mockGetBleedingDaysSortedByDate.mock.results
@@ -96,7 +98,7 @@ describe('useNotifications', () => {
 
   it('does not request notification permission on mount', async () => {
     // Act
-    renderHook(() => useNotifications(createActions()))
+    await renderHook(() => useNotifications(createActions()))
     await flushPromises()
 
     // Assert
@@ -107,14 +109,17 @@ describe('useNotifications', () => {
     // Arrange
     const unsubscribe = jest.fn()
     mockedNotifee.onForegroundEvent.mockReturnValue(unsubscribe)
-    const { unmount } = renderHook(() => useNotifications(createActions()))
+    mockedNotifee.getNotificationSettings.mockReturnValue(new Promise(() => {}))
+    const { unmount } = await renderHook(() =>
+      useNotifications(createActions())
+    )
 
     // Act
-    unmount()
-    await flushPromises()
+    await unmount()
 
     // Assert
     expect(unsubscribe).toHaveBeenCalledTimes(1)
+    expect(notifee.cancelNotification).not.toHaveBeenCalled()
   })
 
   describe('when a reminder is pressed', () => {
@@ -128,9 +133,9 @@ describe('useNotifications', () => {
       } as Event)
     }
 
-    beforeEach(() => {
+    beforeEach(async () => {
       actions = createActions()
-      renderHook(() => useNotifications(actions))
+      await renderHook(() => useNotifications(actions))
     })
 
     it('opens the temperature edit view for the temperature reminder', () => {
