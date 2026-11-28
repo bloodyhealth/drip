@@ -8,6 +8,8 @@ require Pod::Executable.execute_command('node', ['-p',
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
+ENV['RCT_REMOVE_LEGACY_ARCH'] = '0'
+
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
@@ -23,21 +25,20 @@ target 'drip' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  pod 'DoubleConversion',
-    :podspec => "#{config[:reactNativePath]}/third-party-podspecs/DoubleConversion.podspec",
-    :modular_headers => true
-  pod 'glog',
-    :podspec => "#{config[:reactNativePath]}/third-party-podspecs/glog.podspec",
-    :modular_headers => true
-
-
   post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        if build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < min_ios_version_supported.to_f
+          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
+        end
+      end
+    end
   end
 end
