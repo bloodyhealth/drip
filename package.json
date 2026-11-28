@@ -54,7 +54,7 @@
     "prop-types": "^15.8.1",
     "react": "19.2.0",
     "react-i18next": "^15.7.4",
-    "react-native": "^0.83.2",
+    "react-native": "^0.88.1",
     "react-native-calendars": "^1.1313.0",
     "react-native-edge-to-edge": "^1.8.2",
     "react-native-modal-datetime-picker": "18.0.0",
