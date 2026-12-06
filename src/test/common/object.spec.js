@@ -1,5 +1,5 @@
 import { mergeDeep } from '../../common/object'
-jest.mock('../../local-storage', () => ({
+jest.mock('@/storage/local-storage', () => ({
   periodPredictionObservable: true,
 }))
 

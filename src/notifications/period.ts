@@ -5,7 +5,7 @@ import {
   advanceNoticeDaysObservable,
   periodPredictionObservable,
   periodReminderObservable,
-} from '@/local-storage'
+} from '@/storage/local-storage'
 import cycleModule from '@/lib/cycle'
 import {
   cancelReminder,

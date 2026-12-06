@@ -6,7 +6,7 @@ import Slider from '@ptomasroos/react-native-multi-slider'
 import SliderLabel from './slider-label'
 import { styles } from './slider-styles'
 import alertError from '../common/alert-error'
-import { scaleObservable, saveTempScale } from '../../../local-storage'
+import { scaleObservable, saveTempScale } from '@/storage/local-storage'
 import { TEMP_MIN, TEMP_MAX, TEMP_SLIDER_STEP } from '../../../config'
 import { useTranslation } from 'react-i18next'
 

@@ -18,7 +18,7 @@ import {
   temperatureTrackingCategoryObservable,
   mucusTrackingCategoryObservable,
   cervixTrackingCategoryObservable,
-} from '../../local-storage'
+} from '@/storage/local-storage'
 import { Spacing } from '../../styles'
 import { SYMPTOMS } from '../../config'
 

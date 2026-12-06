@@ -24,7 +24,7 @@ import {
   temperatureTrackingCategoryObservable,
   mucusTrackingCategoryObservable,
   cervixTrackingCategoryObservable,
-} from '../../local-storage'
+} from '@/storage/local-storage'
 import { makeColumnInfo } from '../helpers/chart'
 
 import {

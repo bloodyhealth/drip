@@ -1,10 +1,10 @@
 import React from 'react'
 import AcceptLicense from '../components/accept-license'
 
-import { saveLicenseFlag } from '../local-storage'
+import { saveLicenseFlag } from '@/storage/local-storage'
 import { render, screen, fireEvent } from './test-utils'
 
-jest.mock('../local-storage', () => ({
+jest.mock('@/storage/local-storage', () => ({
   saveLicenseFlag: jest.fn(() => Promise.resolve()),
 }))
 

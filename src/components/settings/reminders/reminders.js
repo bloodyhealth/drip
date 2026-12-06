@@ -9,7 +9,7 @@ import PeriodReminder from './period-reminder'
 import {
   periodPredictionObservable,
   temperatureTrackingCategoryObservable,
-} from '../../../local-storage'
+} from '@/storage/local-storage'
 
 import { Alert, Pressable } from 'react-native'
 import { usePermissionDialog } from './use-permission-dialog'

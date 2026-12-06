@@ -6,9 +6,9 @@ import {
   TEMP_SCALE_MAX,
   TEMP_SCALE_MIN,
   TEMP_SCALE_UNITS,
-} from './config'
-import { isLanguage, Language } from './i18n/constants'
-import { PeriodReminder, TemperatureReminder } from './notifications/types'
+} from '@/config'
+import { isLanguage, Language } from '@/i18n/constants'
+import { PeriodReminder, TemperatureReminder } from '@/notifications/types'
 
 type Scale = { min: number; max: number }
 

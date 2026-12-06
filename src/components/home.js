@@ -17,7 +17,7 @@ import {
 import {
   fertilityTrackingObservable,
   periodPredictionObservable,
-} from '../local-storage'
+} from '@/storage/local-storage'
 
 import { Colors, Fonts, Sizes, Spacing } from '../styles'
 import { LocalDate } from '@js-joda/core'

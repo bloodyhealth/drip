@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import {
   periodPredictionObservable,
   savePeriodPrediction,
-} from '../../../../local-storage'
+} from '@/storage/local-storage'
 import { useTranslation } from 'react-i18next'
 
 export const PeriodPrediction = () => {

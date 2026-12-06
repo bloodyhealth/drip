@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 
 import { getBleedingDaysSortedByDate } from '../db'
 import cycleModule from '../lib/cycle'
-import { firstDayOfWeekObservable } from '../local-storage'
+import { firstDayOfWeekObservable } from '@/storage/local-storage'
 import {
   calendarTheme,
   predictionToCalFormat,

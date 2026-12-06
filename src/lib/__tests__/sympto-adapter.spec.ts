@@ -1,4 +1,4 @@
-import { fertilityTrackingObservable } from '../../local-storage'
+import { fertilityTrackingObservable } from '@/storage/local-storage'
 import {
   getCycleStatusForDay,
   getFertilityStatusForDay,

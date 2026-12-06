@@ -4,7 +4,7 @@ import {
   advanceNoticeDaysObservable,
   periodReminderObservable,
   tempReminderObservable,
-} from '@/local-storage'
+} from '@/storage/local-storage'
 import {
   refreshReminders,
   setupReminders,

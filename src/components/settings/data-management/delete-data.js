@@ -10,7 +10,7 @@ import alertError from '../common/alert-error'
 
 import { clearDb, isDbEmpty } from '../../../db'
 import { showToast } from '../../helpers/general'
-import { hasEncryptionObservable } from '../../../local-storage'
+import { hasEncryptionObservable } from '@/storage/local-storage'
 import { EXPORT_FILE_NAME } from './constants'
 import { Segment } from '../../common/segment'
 import { AppText } from '../../common/app-text'

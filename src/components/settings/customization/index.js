@@ -23,7 +23,7 @@ import {
   sexTrackingCategoryObservable,
   temperatureTrackingCategoryObservable,
   useCervixAsSecondarySymptomObservable,
-} from '../../../local-storage'
+} from '@/storage/local-storage'
 import { SYMPTOMS } from '../../../config'
 import { InfertileDaysInfo } from './sections/infertile-days-info'
 import { PeriodPrediction } from './sections/period-prediction'

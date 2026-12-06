@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import {
   periodReminderObservable,
   tempReminderObservable,
-} from '../../../local-storage'
+} from '@/storage/local-storage'
 import { useNotificationPermission } from '../../../notifications/use-notification-permission'
 import { Alert } from 'react-native'
 import { useTranslation } from 'react-i18next'

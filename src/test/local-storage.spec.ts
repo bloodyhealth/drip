@@ -15,7 +15,7 @@ import {
   tempReminderObservable,
   toAdvanceNoticeDays,
   toFirstDayOfWeek,
-} from '../local-storage'
+} from '@/storage/local-storage'
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(),

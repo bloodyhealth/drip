@@ -3,7 +3,7 @@ import {
   advanceNoticeDaysObservable,
   periodPredictionObservable,
   periodReminderObservable,
-} from '@/local-storage'
+} from '@/storage/local-storage'
 import { updatePeriodReminder } from '@/notifications/period'
 
 jest.mock('@react-native-async-storage/async-storage', () => ({

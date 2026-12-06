@@ -11,7 +11,7 @@ import CreatePassword from './create'
 import ChangePassword from './update'
 import DeletePassword from './delete'
 
-import { hasEncryptionObservable } from '../../../local-storage'
+import { hasEncryptionObservable } from '@/storage/local-storage'
 import { useTranslation } from 'react-i18next'
 
 const PasswordSetting = ({ restartApp, navigate }) => {

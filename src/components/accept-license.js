@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import License from './settings/license'
 import Button from './common/button'
 
-import { saveLicenseFlag } from '../local-storage'
+import { saveLicenseFlag } from '@/storage/local-storage'
 
 import { Containers } from '../styles'
 

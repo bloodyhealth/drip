@@ -8,7 +8,7 @@ import AppTextInput from '@/components/common/app-text-input'
 import Button from './common/button'
 import Header from './header'
 
-import { saveEncryptionFlag } from '@/local-storage'
+import { saveEncryptionFlag } from '@/storage/local-storage'
 import { deleteDbAndOpenNew, openDb } from '../db'
 import { Spacing } from '@/styles'
 import { useTranslation } from 'react-i18next'

@@ -4,7 +4,7 @@ import {
   fertilityTrackingObservable,
   scaleObservable,
   unitObservable,
-} from '../../local-storage'
+} from '@/storage/local-storage'
 import { getCycleStatusForDay } from '../../lib/sympto-adapter'
 import { getCycleDay, getAmountOfCycleDays } from '../../db'
 

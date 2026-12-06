@@ -11,7 +11,7 @@ import {
   periodPredictionObservable,
   saveAdvanceNoticeDays,
   advanceNoticeDaysObservable,
-} from '../../../local-storage'
+} from '@/storage/local-storage'
 
 const PeriodReminder = ({ requestPermission }) => {
   const { t } = useTranslation(null, {

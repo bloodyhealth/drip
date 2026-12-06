@@ -3,7 +3,7 @@ import { LocaleConfig } from 'react-native-calendars'
 
 import { Colors, Fonts, Sizes } from '../../styles'
 import { getMonthNames, getWeekdayNames } from './format-date'
-import { periodPredictionObservable } from '../../local-storage'
+import { periodPredictionObservable } from '@/storage/local-storage'
 import i18n from '../../i18n/i18n'
 
 const { shades } = Colors.iconColors.bleeding

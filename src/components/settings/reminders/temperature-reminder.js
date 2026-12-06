@@ -9,7 +9,7 @@ import {
   saveTempReminder,
   tempReminderObservable,
   temperatureTrackingCategoryObservable,
-} from '../../../local-storage'
+} from '@/storage/local-storage'
 import padWithZeros from '../../helpers/pad-time-with-zeros'
 
 import { useTranslation } from 'react-i18next'

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Language, Languages } from '../../../i18n/constants'
 import { AppText } from '../../common/app-text'
 import { Colors, Containers, Spacing } from '../../../styles'
-import { saveLanguage } from '../../../local-storage'
+import { saveLanguage } from '@/storage/local-storage'
 
 export const LanguageSetting = () => {
   const { t, i18n } = useTranslation(undefined, {

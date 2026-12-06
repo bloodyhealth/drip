@@ -8,7 +8,7 @@ import {
   FirstDayOfWeek,
   firstDayOfWeekObservable,
   saveFirstDayOfWeek,
-} from '@/local-storage'
+} from '@/storage/local-storage'
 
 export const CustomizationCalendar = () => {
   const { t } = useTranslation(undefined, {

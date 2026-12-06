@@ -7,7 +7,7 @@ import {
   getLicenseFlag,
   saveEncryptionFlag,
   getLanguage,
-} from '../local-storage'
+} from '@/storage/local-storage'
 import { openDb } from '../db'
 import { syncCalendarLocaleWithLanguage } from './helpers/calendar'
 

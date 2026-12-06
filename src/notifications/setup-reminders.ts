@@ -5,7 +5,7 @@ import {
   advanceNoticeDaysObservable,
   periodReminderObservable,
   tempReminderObservable,
-} from '@/local-storage'
+} from '@/storage/local-storage'
 
 import { updateTemperatureReminder } from '@/notifications/temperature'
 import { TemperatureReminder } from '@/notifications/types'

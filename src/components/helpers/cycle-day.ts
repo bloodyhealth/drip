@@ -6,7 +6,7 @@ import {
   saveSymptom,
   mapRealmObjToJsObj,
 } from '@/db'
-import { scaleObservable } from '@/local-storage'
+import { scaleObservable } from '@/storage/local-storage'
 
 import { getOptions, getOptionsNumeric, SYMPTOMS } from './labels'
 import { Symptom, TEMP_MAX, TEMP_MIN } from '@/config'

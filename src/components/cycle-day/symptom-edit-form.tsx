@@ -25,7 +25,7 @@ import {
 } from '../helpers/cycle-day'
 
 import { Symptom } from '../../config'
-import { fertilityTrackingObservable } from '../../local-storage'
+import { fertilityTrackingObservable } from '@/storage/local-storage'
 import { Containers, Sizes, Spacing } from '../../styles'
 import { useTranslation } from 'react-i18next'
 
