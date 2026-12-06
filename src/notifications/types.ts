@@ -11,4 +11,11 @@ export type PeriodReminder = {
   enabled: boolean
 }
 
-export type ReminderId = 'period' | 'temperature'
+export interface BackupReminder {
+  notificationEnabled: boolean
+  bannerEnabled: boolean
+  intervalMonths: number
+  startDate?: number
+}
+
+export type ReminderId = 'period' | 'temperature' | 'backup'

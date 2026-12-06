@@ -110,6 +110,28 @@ describe('notifications', () => {
       )
     })
 
+    it('passes the repeat interval to the trigger', async () => {
+      // Act
+      await scheduleReminder(
+        'backup',
+        createContent(),
+        1000,
+        RepeatFrequency.MONTHLY,
+        3
+      )
+
+      // Assert
+      expect(notifee.createTriggerNotification).toHaveBeenCalledWith(
+        expect.anything(),
+        {
+          type: TriggerType.TIMESTAMP,
+          timestamp: 1000,
+          repeatFrequency: RepeatFrequency.MONTHLY,
+          repeatInterval: 3,
+        }
+      )
+    })
+
     it('skips scheduling without prompting when not authorized', async () => {
       // Arrange
       withAuthorization(AuthorizationStatus.DENIED)

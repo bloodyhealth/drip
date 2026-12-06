@@ -5,6 +5,7 @@ import AppPage from '../../common/app-page'
 import { Segment } from '../../common/segment'
 import TemperatureReminder from './temperature-reminder'
 import PeriodReminder from './period-reminder'
+import { BackupReminder } from './backup-reminder'
 
 import {
   periodPredictionObservable,
@@ -46,10 +47,13 @@ const Reminders = () => {
         </Segment>
       </Pressable>
       <Pressable onPress={tempReminderDisabledPrompt}>
-        <Segment title={t('temperatureReminder.title')} last>
+        <Segment title={t('temperatureReminder.title')}>
           <TemperatureReminder requestPermission={requestPermission} />
         </Segment>
       </Pressable>
+      <Segment title={t('backupReminder.title')} last>
+        <BackupReminder requestPermission={requestPermission} />
+      </Segment>
     </AppPage>
   )
 }

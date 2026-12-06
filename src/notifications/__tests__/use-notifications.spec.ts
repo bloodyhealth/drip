@@ -7,8 +7,16 @@ import notifee, {
 } from 'react-native-notify-kit'
 import { useNotifications } from '@/notifications/use-notifications'
 
+const mockStoredBackupReminder = JSON.stringify({
+  notificationEnabled: false,
+  bannerEnabled: true,
+  intervalMonths: 3,
+  startDate: 0,
+})
 jest.mock('@react-native-async-storage/async-storage', () => ({
-  getItem: jest.fn(),
+  getItem: jest.fn((key: string) =>
+    Promise.resolve(key === 'backupReminder' ? mockStoredBackupReminder : null)
+  ),
   setItem: jest.fn(),
   removeItem: jest.fn(),
   clear: jest.fn(),
@@ -58,6 +66,7 @@ describe('useNotifications', () => {
     // Assert
     expect(notifee.cancelNotification).toHaveBeenCalledWith('period')
     expect(notifee.cancelNotification).toHaveBeenCalledWith('temperature')
+    expect(notifee.cancelNotification).toHaveBeenCalledWith('backup')
   })
 
   it('does not reschedule reminders when notifications are not allowed', async () => {
@@ -149,6 +158,15 @@ describe('useNotifications', () => {
       // Assert
       expect(actions.setDate).not.toHaveBeenCalled()
       expect(actions.setCurrentPage).toHaveBeenCalledWith('Home')
+    })
+
+    it('opens data management for the backup reminder', () => {
+      // Act
+      pressReminder('backup')
+
+      // Assert
+      expect(actions.setDate).not.toHaveBeenCalled()
+      expect(actions.setCurrentPage).toHaveBeenCalledWith('DataManagement')
     })
   })
 })

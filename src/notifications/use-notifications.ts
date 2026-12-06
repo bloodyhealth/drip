@@ -13,6 +13,8 @@ const openReminderScreen = (
   if (id === 'temperature') {
     setDate(LocalDate.now().toString())
     setCurrentPage('TemperatureEditView')
+  } else if (id === 'backup') {
+    setCurrentPage('DataManagement')
   } else {
     setCurrentPage('Home')
   }

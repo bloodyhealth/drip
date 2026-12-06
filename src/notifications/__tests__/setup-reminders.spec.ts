@@ -1,4 +1,9 @@
-import notifee from 'react-native-notify-kit'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import notifee, {
+  AuthorizationStatus,
+  NotificationSettings,
+} from 'react-native-notify-kit'
+import { backupReminderObservable } from '@/storage/backup-storage'
 import i18n from '@/i18n/i18n'
 import {
   advanceNoticeDaysObservable,
@@ -10,8 +15,16 @@ import {
   setupReminders,
 } from '@/notifications/setup-reminders'
 
+const mockStoredBackupReminder = JSON.stringify({
+  notificationEnabled: false,
+  bannerEnabled: true,
+  intervalMonths: 3,
+  startDate: 0,
+})
 jest.mock('@react-native-async-storage/async-storage', () => ({
-  getItem: jest.fn(),
+  getItem: jest.fn((key: string) =>
+    Promise.resolve(key === 'backupReminder' ? mockStoredBackupReminder : null)
+  ),
   setItem: jest.fn(),
   removeItem: jest.fn(),
   clear: jest.fn(),
@@ -33,6 +46,8 @@ jest.mock('@/lib/cycle', () => () => ({
 }))
 
 const flushPromises = () => new Promise<void>((r) => setTimeout(r, 0))
+
+const mockedNotifee = notifee as jest.Mocked<typeof notifee>
 
 const changeBleedingDays = (changes: Record<string, unknown[]>): void => {
   const [[listener]] = mockAddListener.mock.calls
@@ -89,6 +104,19 @@ describe('setupReminders', () => {
 
     // Assert
     expect(notifee.cancelNotification).not.toHaveBeenCalled()
+  })
+
+  it('triggers a backup reminder update when it changes', async () => {
+    // Act
+    backupReminderObservable.set({
+      notificationEnabled: false,
+      bannerEnabled: true,
+      intervalMonths: 2,
+    })
+    await flushPromises()
+
+    // Assert
+    expect(notifee.cancelNotification).toHaveBeenCalledWith('backup')
   })
 
   it('triggers a temperature reminder update when it changes', async () => {
@@ -152,6 +180,7 @@ describe('refreshReminders', () => {
     const consoleError = jest.spyOn(console, 'error').mockImplementation()
     periodReminderObservable.set(undefined)
     tempReminderObservable.set(undefined)
+    backupReminderObservable.set(undefined)
 
     // Act
     refreshReminders()
@@ -161,8 +190,56 @@ describe('refreshReminders', () => {
     expect(consoleError).not.toHaveBeenCalled()
     expect(notifee.cancelNotification).toHaveBeenCalledWith('period')
     expect(notifee.cancelNotification).toHaveBeenCalledWith('temperature')
+    expect(notifee.cancelNotification).toHaveBeenCalledWith('backup')
     expect(notifee.createTriggerNotification).not.toHaveBeenCalled()
 
     consoleError.mockRestore()
   })
+})
+
+describe('setupReminders on first start', () => {
+  const NOW = new Date('2025-01-15T08:00:00.000Z').getTime()
+
+  const setupWithoutStoredBackupReminder = async (
+    authorizationStatus: AuthorizationStatus
+  ): Promise<() => void> => {
+    jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce(null)
+    mockedNotifee.getNotificationSettings.mockResolvedValue({
+      authorizationStatus,
+    } as NotificationSettings)
+    const teardown = setupReminders()
+    await flushPromises()
+    return teardown
+  }
+
+  beforeEach(() => {
+    jest.clearAllMocks()
+    jest.spyOn(Date, 'now').mockReturnValue(NOW)
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  it.each([
+    { status: AuthorizationStatus.AUTHORIZED, notificationEnabled: true },
+    { status: AuthorizationStatus.DENIED, notificationEnabled: false },
+  ])(
+    'starts the backup reminder today with notifications $notificationEnabled',
+    async ({ status, notificationEnabled }) => {
+      // Act
+      const teardown = await setupWithoutStoredBackupReminder(status)
+
+      // Assert
+      expect(backupReminderObservable.value).toEqual({
+        notificationEnabled,
+        bannerEnabled: true,
+        intervalMonths: 3,
+        startDate: NOW,
+      })
+      expect(notifee.requestPermission).not.toHaveBeenCalled()
+
+      teardown()
+    }
+  )
 })

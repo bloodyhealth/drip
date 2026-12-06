@@ -39,6 +39,12 @@ export const ADVANCE_PERIOD_NOTICE_DAYS_MIN = 1
 export const ADVANCE_PERIOD_NOTICE_DAYS_MAX = 7
 export const ADVANCE_PERIOD_NOTICE_DAYS_INIT_VALUE = 3
 
+export const BACKUP_REMINDER_INTERVAL_MONTHS_MIN = 1
+export const BACKUP_REMINDER_INTERVAL_MONTHS_MAX = 6
+export const BACKUP_REMINDER_INTERVAL_MONTHS_INIT_VALUE = 3
+export const BACKUP_REMINDER_HOUR = 18
+export const BACKUP_INFO_MIN_CYCLE_DAYS = 7
+
 export const HIT_SLOP: Insets = {
   top: scale(20),
   bottom: scale(20),

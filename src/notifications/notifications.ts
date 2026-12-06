@@ -31,7 +31,8 @@ export const scheduleReminder = async (
   id: ReminderId,
   { title, body, channelName, importance }: ReminderContent,
   timestamp: number,
-  repeatFrequency?: RepeatFrequency
+  repeatFrequency?: RepeatFrequency,
+  repeatInterval?: number
 ): Promise<void> => {
   if (!(await isAuthorized())) return
 
@@ -58,6 +59,7 @@ export const scheduleReminder = async (
       type: TriggerType.TIMESTAMP,
       timestamp,
       ...(repeatFrequency && { repeatFrequency }),
+      ...(repeatInterval && { repeatInterval }),
     }
   )
 }

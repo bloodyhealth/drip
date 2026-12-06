@@ -241,7 +241,7 @@ export async function saveFertilityTrackingEnabled(
   fertilityTrackingObservable.set(isEnabled)
 }
 
-async function setObvWithInitValue<T>(
+export async function setObvWithInitValue<T>(
   key: string,
   obv: { set(value: T): void },
   defaultValue: T,
