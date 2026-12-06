@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { Colors, Sizes } from '../../../styles'
+import { Colors, Sizes } from '@/styles'
 
 export const styles = StyleSheet.create({
   container: {

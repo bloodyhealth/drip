@@ -1,10 +1,7 @@
 import React from 'react'
-import { View } from 'react-native'
 import PropTypes from 'prop-types'
-import Slider from '@ptomasroos/react-native-multi-slider'
 
-import SliderLabel from './slider-label'
-import { styles } from './slider-styles'
+import { StepSlider } from '@/components/inputs/step-slider'
 import {
   ADVANCE_PERIOD_NOTICE_DAYS_MIN,
   ADVANCE_PERIOD_NOTICE_DAYS_MAX,
@@ -15,35 +12,14 @@ const AdvanceNoticeDaysSlider = ({
   advanceNoticeDays,
   onAdvanceNoticeDaysChange,
 }) => {
-  const sliderAccentBackground = disabled
-    ? styles.disabledSliderAccentBackground
-    : styles.sliderAccentBackground
-
-  const sliderBackground = disabled
-    ? styles.disabledSliderBackground
-    : styles.sliderBackground
-
   return (
-    <View style={styles.container}>
-      <Slider
-        customLabel={SliderLabel}
-        enableLabel={true}
-        markerStyle={styles.marker}
-        markerOffsetY={styles.markerOffsetY}
-        max={ADVANCE_PERIOD_NOTICE_DAYS_MAX}
-        min={ADVANCE_PERIOD_NOTICE_DAYS_MIN}
-        onValuesChange={onAdvanceNoticeDaysChange}
-        step={1}
-        showSteps={true}
-        snapped={true}
-        trackStyle={styles.slider}
-        values={[advanceNoticeDays]}
-        enabledOne={!disabled}
-        enabledTwo={false}
-        selectedStyle={sliderAccentBackground}
-        unselectedStyle={sliderBackground}
-      />
-    </View>
+    <StepSlider
+      disabled={disabled}
+      max={ADVANCE_PERIOD_NOTICE_DAYS_MAX}
+      min={ADVANCE_PERIOD_NOTICE_DAYS_MIN}
+      onValuesChange={onAdvanceNoticeDaysChange}
+      value={advanceNoticeDays}
+    />
   )
 }
 
