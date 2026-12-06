@@ -9,6 +9,7 @@ import { viewsList } from './views'
 import { pages } from './pages'
 
 import { useNotifications } from '../notifications/use-notifications'
+import { useBackupInfoDialog } from './helpers/use-backup-info-dialog'
 
 const App = ({ restartApp }) => {
   const [date, setDate] = useState(LocalDate.now().toString())
@@ -34,6 +35,7 @@ const App = ({ restartApp }) => {
   })
 
   useNotifications({ setCurrentPage, setDate })
+  useBackupInfoDialog(setCurrentPage)
 
   const Page = viewsList[currentPage]
   const isTemperatureEditView = currentPage === 'TemperatureEditView'

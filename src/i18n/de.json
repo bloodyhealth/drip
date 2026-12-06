@@ -1,4 +1,8 @@
 {
+  "backupInfoDialog.backUpNow": "Jetzt sichern",
+  "backupInfoDialog.text_one": "drip speichert deine Daten nur auf diesem Handy. Wenn du dein Handy verlierst oder wechselst, gehen deine Daten verloren. Wir empfehlen dir, deine Daten regelmäßig zu exportieren.\n\nWir erinnern dich jeden Monat daran. Du kannst das unter Einstellungen → Erinnerungen ändern.",
+  "backupInfoDialog.text_other": "drip speichert deine Daten nur auf diesem Handy. Wenn du dein Handy verlierst oder wechselst, gehen deine Daten verloren. Wir empfehlen dir, deine Daten regelmäßig zu exportieren.\n\nWir erinnern dich alle {{count}} Monate daran. Du kannst das unter Einstellungen → Erinnerungen ändern.",
+  "backupInfoDialog.title": "Sichere deine Daten",
   "bottomMenu.calendar": "Kalender",
   "bottomMenu.chart": "Verlauf",
   "bottomMenu.stats": "Statistik",

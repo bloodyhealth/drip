@@ -1,4 +1,8 @@
 {
+  "backupInfoDialog.backUpNow": "Back up now",
+  "backupInfoDialog.text_one": "drip stores your data only on this phone. If you lose or replace your phone, your data will be lost. We recommend exporting your data regularly.\n\nWe will remind you every month. You can change this in Settings → Reminders.",
+  "backupInfoDialog.text_other": "drip stores your data only on this phone. If you lose or replace your phone, your data will be lost. We recommend exporting your data regularly.\n\nWe will remind you every {{count}} months. You can change this in Settings → Reminders.",
+  "backupInfoDialog.title": "Back up your data",
   "bottomMenu.calendar": "Calendar",
   "bottomMenu.chart": "Chart",
   "bottomMenu.stats": "Stats",
