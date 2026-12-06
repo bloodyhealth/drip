@@ -1,5 +1,3 @@
-import { Instant, LocalDateTime, LocalTime, ZoneId } from '@js-joda/core'
-import { BACKUP_REMINDER_HOUR } from '@/config'
 import { BackupReminder } from '@/notifications/types'
 
 export const getNextBackupDueDate = (
@@ -39,10 +37,4 @@ export const isBackupBannerDue = (
 }
 
 const getDueDate = (startDate: number, months: number): number =>
-  LocalDateTime.ofInstant(Instant.ofEpochMilli(startDate), ZoneId.SYSTEM)
-    .toLocalDate()
-    .plusMonths(months)
-    .atTime(LocalTime.of(BACKUP_REMINDER_HOUR))
-    .atZone(ZoneId.SYSTEM)
-    .toInstant()
-    .toEpochMilli()
+  startDate + months * 60_000 // TEMP: 1 "month" = 1 minute, do not commit
