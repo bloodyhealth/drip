@@ -5,6 +5,7 @@ import { getCycleDaysSortedByDate, mapRealmObjToJsObj } from '../../../db'
 import getDataAsCsvDataUri from '../../../lib/import-export/export-to-csv'
 import alertError from '../common/alert-error'
 import { EXPORT_FILE_NAME } from './constants'
+import { hideBackupBanner } from '@/storage/backup-storage'
 import * as fs from '@dr.pogodin/react-native-fs'
 import { useTranslation } from 'react-i18next'
 
@@ -22,6 +23,7 @@ export default function ExportData({
   })
 
   async function startExport() {
+    hideBackupBanner().catch(console.error)
     closePasswordConfirmation()
     setIsLoading(true)
     exportData()

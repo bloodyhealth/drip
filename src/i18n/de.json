@@ -142,6 +142,7 @@
   "errorBoundary.title": "Etwas ist schiefgelaufen.",
   "labels.bleedingPrediction.noPrediction": "Sobald du 3 Menstruationszyklen getrackt hast, macht drip Vorhersagen für die nächsten Zyklen.",
   "labels.home.addDataForToday": "Daten für heute hinzufügen",
+  "labels.home.backupBanner": "Deine Daten sind nur auf diesem Handy gespeichert. Tippe hier, um sie zu sichern.",
   "labels.home.cycleDay": " Tag deines Zyklus",
   "labels.home.cyclePhase": " Zyklusphase - ",
   "links.donate": "Spenden",

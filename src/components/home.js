@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 
 import { AppText } from './common/app-text'
 import Asterisk from './common/asterisk'
+import { BackupBanner } from '@/components/backup/backup-banner'
 import Button from './common/button'
 import Footnote from './common/footnote'
 
@@ -49,6 +50,7 @@ const Home = ({ navigate, setDate }) => {
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
     >
+      <BackupBanner onPress={() => navigate('DataManagement')} />
       <AppText style={styles.title}>{todayToFullDate()}</AppText>
 
       {/* display if at least 1 bleeding day has been entered */}
