@@ -33,14 +33,14 @@ export const StepSlider = ({
     <View style={styles.container}>
       <Slider
         customLabel={SliderLabel}
-        enableLabel={true}
+        enableLabel
         markerStyle={styles.marker}
         markerOffsetY={Sizes.tiny}
         max={max}
         min={min}
         onValuesChange={onValuesChange}
         step={1}
-        snapped={true}
+        snapped
         trackStyle={styles.slider}
         values={[value]}
         enabledOne={!disabled}

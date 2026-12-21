@@ -46,10 +46,10 @@ export async function hideBackupBanner(): Promise<void> {
   backupBannerHiddenAtObservable.set(now)
 }
 
-export async function getBackupInfoFlag(): Promise<boolean> {
+export async function getHasSeenBackupInfo(): Promise<boolean> {
   return (await AsyncStorage.getItem('backupInfoSeen')) === 'true'
 }
 
-export async function setBackupInfoFlag(): Promise<void> {
+export async function setHasSeenBackupInfo(): Promise<void> {
   await AsyncStorage.setItem('backupInfoSeen', JSON.stringify(true))
 }

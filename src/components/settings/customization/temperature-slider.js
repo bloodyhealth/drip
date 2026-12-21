@@ -40,7 +40,7 @@ const TemperatureSlider = ({ disabled }) => {
     <View style={styles.container}>
       <Slider
         customLabel={SliderLabel}
-        enableLabel={true}
+        enableLabel
         markerStyle={styles.marker}
         markerOffsetY={styles.markerOffsetY}
         max={TEMP_MAX}

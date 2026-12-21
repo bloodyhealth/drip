@@ -25,23 +25,24 @@ export const BackupReminder = ({ requestPermission }: BackupReminderProps) => {
     keyPrefix: 'sideMenu.settings.reminders.backupReminder',
   })
   const { isGranted } = useNotificationPermission()
-  const { reminder, update, restart } = useBackupReminderState()
+  const { reminder, update, rescheduleReminder } = useBackupReminderState()
   const count = reminder.intervalMonths
   const isNotificationOn = reminder.notificationEnabled && isGranted === true
   const isAnyReminderOn = isNotificationOn || reminder.bannerEnabled
 
   const toggleNotification = async (isEnabled: boolean): Promise<void> => {
     if (!isEnabled) return update({ notificationEnabled: false })
-    if (await requestPermission()) restart({ notificationEnabled: true })
+    if (await requestPermission())
+      rescheduleReminder({ notificationEnabled: true })
   }
 
   const toggleBanner = (isEnabled: boolean): void =>
     isEnabled
-      ? restart({ bannerEnabled: true })
+      ? rescheduleReminder({ bannerEnabled: true })
       : update({ bannerEnabled: false })
 
   const changeInterval = ([intervalMonths]: number[]): void => {
-    if (intervalMonths !== count) restart({ intervalMonths })
+    if (intervalMonths !== count) rescheduleReminder({ intervalMonths })
   }
 
   return (
@@ -84,8 +85,8 @@ const useBackupReminderState = () => {
     saveBackupReminder(updated).catch(console.error)
   }
 
-  const restart = (changes: Partial<BackupReminderSettings>): void =>
+  const rescheduleReminder = (changes: Partial<BackupReminderSettings>): void =>
     update({ ...changes, startDate: Date.now() })
 
-  return { reminder, update, restart }
+  return { reminder, update, rescheduleReminder }
 }
