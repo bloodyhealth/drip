@@ -140,3 +140,52 @@ describe('getWeekdayNames', () => {
     expect(result[1]).toEqual('Montag')
   })
 })
+
+describe('when the device formats in a different time zone than Date', () => {
+  const OriginalDateTimeFormat = Intl.DateTimeFormat
+
+  beforeEach(() => {
+    jest.spyOn(Intl, 'DateTimeFormat').mockImplementation(
+      (locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions) =>
+        new OriginalDateTimeFormat(locales, {
+          timeZone: 'Etc/GMT+12',
+          ...options,
+        })
+    )
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  test('getMonthNames still starts with January', () => {
+    const result = getMonthNames('long')
+
+    expect(result[0]).toEqual('January')
+    expect(result[11]).toEqual('December')
+  })
+
+  test('getWeekdayNames still starts with Sunday', () => {
+    const result = getWeekdayNames('short')
+
+    expect(result).toEqual(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])
+  })
+
+  test('dateToTitle keeps the first day of the month', () => {
+    const result = dateToTitle('2026-12-01')
+
+    expect(result).toEqual('Tue, Dec 01, 26')
+  })
+
+  test('dateToShortMonth keeps the month of the first day', () => {
+    const result = dateToShortMonth('2027-01-01')
+
+    expect(result).toEqual('Jan')
+  })
+
+  test('humanizeDate keeps the last day of the year', () => {
+    const result = humanizeDate('2026-12-31')
+
+    expect(result).toEqual('Dec 31, 26')
+  })
+})
