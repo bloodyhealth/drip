@@ -82,7 +82,7 @@ export default function config(opts) {
   }
 
   function getTodayDate() {
-    return new Date().toISOString().slice(0, 10)
+    return LocalDate.now().toString()
   }
 
   function getCycleLength(startDate, endDate) {
