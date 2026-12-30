@@ -29,7 +29,9 @@ function formatLocalDate(
   date: LocalDate,
   options: Intl.DateTimeFormatOptions
 ): string {
-  const jsDate = new Date(date.year(), date.monthValue() - 1, date.dayOfMonth())
+  const jsDate = new Date(
+    Date.UTC(date.year(), date.monthValue() - 1, date.dayOfMonth())
+  )
   return formatJsDate(jsDate, options)
 }
 
@@ -37,7 +39,7 @@ function formatJsDate(
   jsDate: Date,
   options: Intl.DateTimeFormatOptions
 ): string {
-  return new Intl.DateTimeFormat(i18n.language, options)
+  return new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' })
     .formatToParts(jsDate)
     .map(removeMonthDot)
     .join('')
@@ -49,14 +51,16 @@ function removeMonthDot({ type, value }: Intl.DateTimeFormatPart): string {
 
 export function getMonthNames(format: 'long' | 'short'): string[] {
   return Array.from({ length: 12 }, (_, month) =>
-    formatJsDate(new Date(2000, month, 1), { month: format })
+    formatJsDate(new Date(Date.UTC(2000, month, 1)), { month: format })
   )
 }
 
 export function getWeekdayNames(format: 'long' | 'short'): string[] {
   const firstSunday = 2
   return Array.from({ length: 7 }, (_, day) =>
-    formatJsDate(new Date(2000, 0, firstSunday + day), { weekday: format })
+    formatJsDate(new Date(Date.UTC(2000, 0, firstSunday + day)), {
+      weekday: format,
+    })
   )
 }
 
