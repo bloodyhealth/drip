@@ -1,14 +1,30 @@
 import { LocalDate } from '@js-joda/core'
+import { TFunction } from 'i18next'
+import { TextStyle } from 'react-native'
 import { LocaleConfig } from 'react-native-calendars'
+import { MarkedDates, Theme } from 'react-native-calendars/src/types'
 
 import { Colors, Fonts, Sizes } from '../../styles'
 import { getMonthNames, getWeekdayNames } from './format-date'
 import { periodPredictionObservable } from '../../local-storage'
 import i18n from '../../i18n/i18n'
 
-const { shades } = Colors.iconColors.bleeding
+type Marking = MarkedDates[string]
 
-const setCalendarLocale = (language, t) => {
+export interface BleedingDay {
+  date: string
+  bleeding: { value: number }
+}
+
+const { shades } = Colors.iconColors.bleeding
+const todayTextColorOnBleeding = [
+  Colors.purple,
+  Colors.purple,
+  Colors.white,
+  Colors.white,
+]
+
+const setCalendarLocale = (language: string, t: TFunction) => {
   LocaleConfig.locales[language] = {
     monthNames: getMonthNames('long'),
     monthNamesShort: getMonthNames('short'),
@@ -20,38 +36,50 @@ const setCalendarLocale = (language, t) => {
 }
 
 export const syncCalendarLocaleWithLanguage = () => {
-  const onLanguageChanged = (language) => setCalendarLocale(language, i18n.t)
+  const onLanguageChanged = (language: string) =>
+    setCalendarLocale(language, i18n.t)
   i18n.on('languageChanged', onLanguageChanged)
   return () => i18n.off('languageChanged', onLanguageChanged)
 }
 
-export const toCalFormat = (bleedingDaysSortedByDate) => {
+export const toCalFormat = (
+  bleedingDaysSortedByDate: readonly BleedingDay[]
+): MarkedDates => {
   const todayDateString = LocalDate.now().toString()
 
-  return bleedingDaysSortedByDate.reduce((acc, day) => {
-    acc[day.date] = {
-      customStyles: {
-        container: {
-          backgroundColor: shades[day.bleeding.value],
-        },
-        text: {
-          color: Colors.turquoiseLight,
-          ...(day.date === todayDateString && styles.calendarToday),
+  const markedBleedingDays = bleedingDaysSortedByDate.map(
+    (day): [string, Marking] => [
+      day.date,
+      {
+        customStyles: {
+          container: {
+            backgroundColor: shades[day.bleeding.value],
+          },
+          text: {
+            color: Colors.turquoiseLight,
+            ...(day.date === todayDateString && {
+              ...Fonts.bold,
+              color: todayTextColorOnBleeding[day.bleeding.value],
+            }),
+          },
         },
       },
-    }
-    return acc
-  }, {})
+    ]
+  )
+
+  return Object.fromEntries(markedBleedingDays)
 }
 
-export const predictionToCalFormat = (predictedDays) => {
+export const predictionToCalFormat = (
+  predictedDays: readonly string[][]
+): MarkedDates => {
   if (!periodPredictionObservable.value) return {}
   if (!predictedDays.length) return {}
-  const todayDateString = LocalDate.now().toString()
   const middleIndex = (predictedDays[0].length - 1) / 2
-  return predictedDays.reduce((acc, setOfDays) => {
-    setOfDays.reduce((accSet, day, i) => {
-      accSet[day] = {
+  const markedPredictedDays = predictedDays.flatMap((setOfDays) =>
+    setOfDays.map((day, i): [string, Marking] => [
+      day,
+      {
         customStyles: {
           container: {
             borderColor: shades[3],
@@ -59,18 +87,14 @@ export const predictionToCalFormat = (predictedDays) => {
             borderWidth: 2,
           },
         },
-      }
-      if (day === todayDateString) {
-        accSet[day].customStyles.text = styles.calendarToday
-      }
+      },
+    ])
+  )
 
-      return accSet
-    }, acc)
-    return acc
-  }, {})
+  return Object.fromEntries(markedPredictedDays)
 }
 
-export const todayToCalFormat = () => {
+export const todayToCalFormat = (): MarkedDates => {
   const todayDateString = LocalDate.now().toString()
   return {
     [todayDateString]: {
@@ -86,7 +110,7 @@ const styles = {
     ...Fonts.bold,
     color: Colors.purple,
   },
-}
+} satisfies Record<string, TextStyle>
 
 export const calendarTheme = {
   calendarBackground: Colors.turquoiseLight,
@@ -102,4 +126,4 @@ export const calendarTheme = {
   textMonthFontSize: Sizes.subtitle,
   textDayHeaderFontSize: Sizes.small,
   textSectionTitleColor: Colors.orange,
-}
+} satisfies Theme
